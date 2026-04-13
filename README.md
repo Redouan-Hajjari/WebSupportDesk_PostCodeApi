@@ -153,3 +153,16 @@ OSL-3.0 / AFL-3.0 (zie `composer.json`).
 ## Auteur / repository
 
 Redouan Hajjari — [WebSupportDesk_PostCodeApi op GitHub](https://github.com/Redouan-Hajjari/WebSupportDesk_PostCodeApi)
+
+---
+
+## Donatie
+
+Vind je deze module nuttig? Een vrijwillige bijdrage is welkom:
+
+| | |
+|---|---|
+| **IBAN** | NL12 BUNQ 2150 2834 33 |
+| **Ten name van** | R.Hajjari |
+
+Bedankt voor je steun.
