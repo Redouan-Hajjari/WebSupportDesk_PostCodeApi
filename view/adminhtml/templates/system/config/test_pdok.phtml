@@ -1,0 +1,37 @@
+<?php
+/**
+ * @var \WebSupportDesk\PostCodeApi\Block\Adminhtml\System\Config\TestPdok $block
+ */
+$htmlId = $block->escapeHtmlAttr((string)$block->getData('html_id'));
+$buttonId = $htmlId . '_button';
+$resultId = $htmlId . '_result';
+$ajaxUrl = $block->escapeUrl((string)$block->getData('ajax_url'));
+?>
+<div class="wsd-postcodeapi-test-pdok">
+    <button type="button" class="action-default scalable" id="<?= $buttonId ?>">
+        <span><?= $block->escapeHtml((string)$block->getData('button_label')) ?></span>
+    </button>
+    <span class="wsd-postcodeapi-test-pdok__result" id="<?= $resultId ?>"></span>
+</div>
+<script>
+require(['jquery'], function ($) {
+    'use strict';
+    $('#<?= /* @noEscape */ $buttonId ?>').on('click', function () {
+        var $result = $('#<?= /* @noEscape */ $resultId ?>');
+        $result.text('<?= $block->escapeJs(__('Testing…')) ?>');
+        $.ajax({
+            url: '<?= /* @noEscape */ $ajaxUrl ?>',
+            type: 'GET',
+            dataType: 'json',
+            showLoader: true
+        }).done(function (data) {
+            var ok = data && data.success;
+            var msg = (data && data.message) ? data.message : '';
+            var code = data && data.http_status ? ' (HTTP ' + data.http_status + ')' : '';
+            $result.text(msg + code).css('color', ok ? '#006400' : '#c00808');
+        }).fail(function () {
+            $result.text('<?= $block->escapeJs(__('Request failed.')) ?>').css('color', '#c00808');
+        });
+    });
+});
+</script>

@@ -1,0 +1,58 @@
+.wsd-postcode-demo {
+    max-width: 42rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.wsd-postcode-demo__form {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.wsd-postcode-demo__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.wsd-postcode-demo__field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.wsd-postcode-demo__field input {
+    min-width: 8rem;
+}
+
+.wsd-postcode-demo__actions {
+    margin-top: 0.5rem;
+}
+
+.wsd-postcode-demo__result {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 1rem;
+    background: #fafafa;
+}
+
+.wsd-postcode-demo__result--ok {
+    border-color: #2e7d32;
+    background: #e8f5e9;
+}
+
+.wsd-postcode-demo__result--fail {
+    border-color: #c62828;
+    background: #ffebee;
+}
+
+.wsd-postcode-demo__pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    max-height: 20rem;
+    overflow: auto;
+}

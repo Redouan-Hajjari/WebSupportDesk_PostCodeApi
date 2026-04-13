@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="WebSupportDesk\PostCodeApi\Api\PostcodeLookupInterface"
+                type="WebSupportDesk\PostCodeApi\Model\PostcodeLookup"/>
+    <preference for="WebSupportDesk\PostCodeApi\Api\Data\AddressResultInterface"
+                type="WebSupportDesk\PostCodeApi\Model\Data\AddressResult"/>
+    <preference for="WebSupportDesk\PostCodeApi\Api\Data\LookupResultInterface"
+                type="WebSupportDesk\PostCodeApi\Model\Data\LookupResult"/>
+</config>

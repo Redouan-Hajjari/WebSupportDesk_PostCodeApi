@@ -1,0 +1,86 @@
+<?php
+/**
+ * @var \WebSupportDesk\PostCodeApi\Block\DemoLookup $block
+ */
+$result = $block->getLookupResult();
+?>
+<div class="wsd-postcode-demo">
+    <h1><?= $block->escapeHtml(__('Postcode lookup (test page)')) ?></h1>
+    <p><?= $block->escapeHtml(__('Uses PDOK (same service as checkout).')) ?></p>
+
+    <?php if (!$block->isLookupActive()): ?>
+        <p class="message notice">
+            <?= $block->escapeHtml(__('Postcode lookup is disabled or set to offline for this store (Stores > Configuration > WebSupportDesk > Postcode API).')) ?>
+        </p>
+    <?php endif; ?>
+
+    <form class="wsd-postcode-demo__form" method="get" action="<?= $block->escapeUrl($block->getFormActionUrl()) ?>">
+        <div class="wsd-postcode-demo__row">
+            <div class="wsd-postcode-demo__field">
+                <label for="wsd-postcode"><?= $block->escapeHtml(__('Postcode')) ?></label>
+                <input id="wsd-postcode" name="postcode" type="text"
+                       value="<?= $block->escapeHtmlAttr($block->getSubmittedPostcode()) ?>"
+                       placeholder="3533BJ" autocomplete="postal-code"/>
+            </div>
+            <div class="wsd-postcode-demo__field">
+                <label for="wsd-house"><?= $block->escapeHtml(__('House number')) ?></label>
+                <input id="wsd-house" name="house_number" type="text"
+                       value="<?= $block->escapeHtmlAttr($block->getSubmittedHouseNumber()) ?>"
+                       placeholder="6" inputmode="numeric" autocomplete="off"/>
+            </div>
+            <div class="wsd-postcode-demo__field">
+                <label for="wsd-addition"><?= $block->escapeHtml(__('Addition')) ?></label>
+                <input id="wsd-addition" name="addition" type="text"
+                       value="<?= $block->escapeHtmlAttr($block->getSubmittedAddition()) ?>"
+                       placeholder="A" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="wsd-postcode-demo__actions">
+            <button type="submit" class="action primary">
+                <span><?= $block->escapeHtml(__('Look up')) ?></span>
+            </button>
+        </div>
+    </form>
+
+    <?php if ($block->shouldRunLookup() && $result !== null): ?>
+        <?php
+        $addr = $result->getAddress();
+        $ok = $result->getSuccess();
+        ?>
+        <div class="wsd-postcode-demo__result <?= $ok ? 'wsd-postcode-demo__result--ok' : 'wsd-postcode-demo__result--fail' ?>">
+            <strong><?= $ok ? $block->escapeHtml(__('Match found')) : $block->escapeHtml(__('No match')) ?></strong>
+            <ul>
+                <li><?= $block->escapeHtml(__('Success')) ?>:
+                    <?= $ok ? $block->escapeHtml(__('Yes')) : $block->escapeHtml(__('No')) ?></li>
+                <li><?= $block->escapeHtml(__('Postcode')) ?>: <?= $block->escapeHtml($result->getPostcode()) ?></li>
+                <li><?= $block->escapeHtml(__('House number')) ?>: <?= $block->escapeHtml($result->getHouseNumber()) ?></li>
+                <li><?= $block->escapeHtml(__('Addition')) ?>: <?= $block->escapeHtml($result->getHouseNumberAddition() ?: '—') ?></li>
+                <li><?= $block->escapeHtml(__('HTTP status')) ?>: <?= $block->escapeHtml((string)($result->getResponseCode() ?? '—')) ?></li>
+                <li><?= $block->escapeHtml(__('PDOK numFound')) ?>: <?= $block->escapeHtml((string)($result->getPdokNumFound() ?? '—')) ?></li>
+            </ul>
+            <?php if ($addr !== null): ?>
+                <p><strong><?= $block->escapeHtml(__('Address')) ?></strong></p>
+                <ul>
+                    <li><?= $block->escapeHtml(__('Street')) ?>: <?= $block->escapeHtml($addr->getStreet() ?? '—') ?></li>
+                    <li><?= $block->escapeHtml(__('City')) ?>: <?= $block->escapeHtml($addr->getCity() ?? '—') ?></li>
+                    <li><?= $block->escapeHtml(__('Province')) ?>: <?= $block->escapeHtml($addr->getProvince() ?? '—') ?></li>
+                    <li><?= $block->escapeHtml(__('Display name')) ?>: <?= $block->escapeHtml($addr->getDisplayAddress() ?? '—') ?></li>
+                </ul>
+            <?php endif; ?>
+            <p><strong><?= $block->escapeHtml(__('Request URL')) ?></strong></p>
+            <pre class="wsd-postcode-demo__pre"><?= $block->escapeHtml($result->getRequestUrl()) ?></pre>
+            <details>
+                <summary><?= $block->escapeHtml(__('PDOK response (JSON string)')) ?></summary>
+                <pre class="wsd-postcode-demo__pre"><?= $block->escapeHtml($result->getPdokResponseDataJson()) ?></pre>
+            </details>
+        </div>
+    <?php elseif ($block->shouldRunLookup() && !$block->isLookupActive()): ?>
+        <p class="message notice">
+            <?= $block->escapeHtml(__('Lookup is not active; enable the module and set PDOK to Online in configuration.')) ?>
+        </p>
+    <?php elseif (trim($block->getSubmittedPostcode()) !== '' || trim($block->getSubmittedHouseNumber()) !== ''): ?>
+        <p class="message notice">
+            <?= $block->escapeHtml(__('Fill in both postcode and house number.')) ?>
+        </p>
+    <?php endif; ?>
+</div>

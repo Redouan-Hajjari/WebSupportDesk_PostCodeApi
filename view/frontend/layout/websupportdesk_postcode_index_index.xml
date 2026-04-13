@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+      layout="1column">
+    <head>
+        <title>Postcode lookup</title>
+        <css src="WebSupportDesk_PostCodeApi::css/demo-lookup.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="WebSupportDesk\PostCodeApi\Block\DemoLookup"
+                   name="wsd.postcode.demo"
+                   template="WebSupportDesk_PostCodeApi::demo-lookup.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,55 @@
+<div class="fieldset wsd-postcode-lookup" data-bind="visible: isVisible, css: { _manual: isManualMode }">
+    <div class="wsd-postcode-panel">
+        <div class="wsd-postcode-panel__head">
+            <span class="wsd-postcode-panel__title" data-bind="i18n: 'Postcode and house number'"></span>
+        </div>
+        <div class="wsd-postcode-row">
+            <div class="field postcode required">
+                <label class="label">
+                    <span data-bind="i18n: 'Postcode'"></span>
+                </label>
+                <div class="control">
+                    <input type="text"
+                           class="input-text"
+                           name="wsd_postcode"
+                           autocomplete="postal-code"
+                           data-bind="value: postcodeValue, valueUpdate: 'afterkeydown', attr: { disabled: isLoading }"/>
+                </div>
+            </div>
+            <div class="field house-number required">
+                <label class="label">
+                    <span data-bind="i18n: 'House number'"></span>
+                </label>
+                <div class="control">
+                    <input type="text"
+                           class="input-text"
+                           name="wsd_house_number"
+                           autocomplete="address-line2"
+                           data-bind="value: houseNumber, valueUpdate: 'afterkeydown', attr: { disabled: isLoading }"/>
+                </div>
+            </div>
+            <div class="field house-addition">
+                <label class="label">
+                    <span data-bind="i18n: 'Addition'"></span>
+                </label>
+                <div class="control">
+                    <input type="text"
+                           class="input-text"
+                           name="wsd_house_addition"
+                           data-bind="value: houseAddition, valueUpdate: 'afterkeydown', attr: { disabled: isLoading }"/>
+                </div>
+            </div>
+        </div>
+        <div class="field choice wsd-postcode-manual">
+            <input type="checkbox"
+                   class="checkbox"
+                   id="wsd-postcode-manual-entry"
+                   data-bind="checked: isManualMode"/>
+            <label class="label" for="wsd-postcode-manual-entry">
+                <span data-bind="i18n: 'Enter street and city manually'"></span>
+            </label>
+        </div>
+        <div class="message notice wsd-postcode-panel__message"
+             data-bind="visible: message, text: message"></div>
+    </div>
+</div>
